@@ -1,0 +1,112 @@
+:root {
+  --theme: oklch(0.985 0.002 247.839);
+  --primary: oklch(0.21 0.034 264.665);
+  --content: var(--primary);
+  --secondary: #4b5563;
+  --teal: oklch(0.777 0.152 181.912);
+  --link: #0f6963;
+  --dot: black;
+  --frame: 2px solid black;
+  --hard-shadow: .1rem .1rem black;
+  --radius: .5rem;
+  --inset: clamp(1rem, 4vw, 1.5rem);
+}
+
+:root[data-theme=dark] {
+  --dot: #62646a;
+  --link: var(--teal);
+  --secondary: #c1c4cb;
+}
+
+body, body.list, [data-theme=dark] body.list {
+  background: var(--theme) radial-gradient(var(--dot) 1px, transparent 0) 0 0 / 4rem 4rem;
+  font-family: "DM Sans", sans-serif;
+  line-height: 1.6;
+}
+
+.header-nav, .post-entry, .post-single, .terms-tags a, #searchbox input {
+  background: var(--entry);
+  border: var(--frame);
+  border-radius: var(--radius);
+  box-shadow: var(--hard-shadow);
+}
+
+.header {
+  padding: 1rem 1rem 0;
+}
+
+.header-nav {
+  max-width: none;
+  margin: 0;
+  padding: .5rem var(--inset);
+  line-height: 2rem;
+  align-items: center;
+  gap: .25rem 1rem;
+  flex-wrap: wrap;
+}
+
+.header-nav .logo, .header-nav .menu { margin: 0; }
+.logo a { font-size: 1.25rem; }
+.menu { font-weight: 500; }
+.menu a:hover, .breadcrumbs a:hover, .post-content a { color: var(--link); }
+
+.main { min-height: calc(100svh - 6rem - var(--footer-height)); }
+.post-single { padding: clamp(1rem, 4vw, 2rem); }
+.post-single .post-header { margin-top: 0; }
+.post-entry { padding: 0; }
+.post-entry:hover, .post-entry:focus-within { border-color: black; }
+
+.post-entry .entry-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .5rem 1rem;
+  background: var(--teal);
+  border-bottom: var(--frame);
+  border-radius: calc(var(--radius) - 2px) calc(var(--radius) - 2px) 0 0;
+}
+
+.entry-header h2 {
+  color: #101828;
+  font-size: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+/* Three decorative window controls, matching the portfolio cards. */
+.post-entry .entry-header::after {
+  content: "";
+  flex: 0 0 36px;
+  height: 12px;
+  background: radial-gradient(circle, transparent 2.5px, black 3px 4px, transparent 4.5px)
+    0 0 / 12px 12px;
+}
+
+.post-entry .entry-content {
+  margin: 1rem var(--inset);
+  font-size: 1rem;
+  color: var(--content);
+  -webkit-line-clamp: 3;
+}
+
+.entry-footer { margin: 1rem var(--inset); }
+.entry-footer, .post-meta, .archive-meta {
+  font: .8125rem/1.6 "DM Mono", monospace;
+}
+
+.post-content code { font-family: "JetBrains Mono", monospace; }
+.post-content blockquote { border-inline-start-color: var(--teal); }
+.toc { background: var(--code-bg); border-inline-start: 4px solid var(--teal); }
+.terms-tags a:hover, .post-tags a:hover { background: var(--teal); color: black; }
+.footer span, .page-header h1 { background-color: var(--theme); }
+
+@media (max-width: 540px) {
+  .header-nav { justify-content: center; }
+  .header-nav .logo { width: 100%; justify-content: center; }
+  .menu { font-size: 1rem; }
+  .main { min-height: calc(100svh - 8rem - var(--footer-height)); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .post-entry:hover { transform: translate(-3px, -3px); }
+}

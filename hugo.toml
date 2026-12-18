@@ -1,0 +1,30 @@
+baseURL = "https://blog.secona.dev/"
+title = "Vito Secona's Blog"
+theme = "papermod"
+
+[params]
+description = "Vito Secona writes about Rust, compilers, systems programming, and open source."
+defaultTheme = "light"
+disableThemeToggle = true
+disableSpecial1stPost = true
+ShowBreadCrumbs = true
+ShowToc = true
+ShowReadingTime = true
+
+[outputs]
+home = ["HTML", "RSS", "JSON"]
+
+[[menus.main]]
+name = "Tags"
+pageRef = "/tags"
+weight = 1
+
+[[menus.main]]
+name = "Search"
+pageRef = "/search"
+weight = 2
+
+[[menus.main]]
+name = "RSS"
+url = "/index.xml"
+weight = 3

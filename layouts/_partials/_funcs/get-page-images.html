@@ -1,0 +1,33 @@
+{{- /* PaperMod calls this for Open Graph and its namespaced equivalent for Twitter. */ -}}
+{{- $images := slice -}}
+{{- range .Params.images -}}
+  {{- $url := absURL . -}}
+  {{- with $.Resources.GetMatch . }}{{ $url = .Permalink }}{{ end -}}
+  {{- $images = $images | append (dict "Permalink" $url) -}}
+{{- end -}}
+{{- if not $images -}}
+  {{- with .Resources.ByType "image" -}}
+    {{- with .GetMatch "{*feature*,*cover*,*thumbnail*}" -}}
+      {{- $images = slice . -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $images -}}
+  {{- $title := site.Title -}}
+  {{- $subtitle := "Rust, compilers, and systems programming" -}}
+  {{- if and .IsPage (eq .Section "posts") -}}
+    {{- $title = .Title | plainify | htmlUnescape -}}
+    {{- $subtitle = printf "Vito Secona   /   %s" (.Date.Format "Jan 2, 2006") -}}
+  {{- end -}}
+  {{- $size := 84 -}}
+  {{- if gt (strings.CountRunes $title) 20 }}{{ $size = 60 }}{{ end -}}
+  {{- if gt (strings.CountRunes $title) 45 }}{{ $size = 44 }}{{ end -}}
+  {{- $base := resources.Get "images/preview.png" -}}
+  {{- $bold := resources.Get "fonts/DMSans-Bold.ttf" -}}
+  {{- $mono := resources.Get "fonts/DMMono-Regular.ttf" -}}
+  {{- $label := images.Text "blog.secona.dev" (dict "font" $bold "color" "#101828" "size" 34 "x" 120 "y" 84) -}}
+  {{- $heading := images.Text ($title | truncate 90) (dict "font" $bold "color" "#101828" "size" $size "x" 120 "y" 290 "aligny" "center") -}}
+  {{- $footer := images.Text $subtitle (dict "font" $mono "color" "#475569" "size" 30 "x" 120 "y" 475) -}}
+  {{- $images = slice ($base | images.Filter $label $heading $footer) -}}
+{{- end -}}
+{{- return $images -}}
