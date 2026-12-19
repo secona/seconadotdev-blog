@@ -51,7 +51,8 @@ body, body.list, [data-theme=dark] body.list {
 .menu a:hover, .breadcrumbs a:hover, .post-content a { color: var(--link); }
 
 .main { min-height: calc(100svh - 6rem - var(--footer-height)); }
-.post-single { padding: clamp(1rem, 4vw, 2rem); }
+.main:has(> .post-single) { --main-width: 800px; }
+.post-single { padding: calc(var(--inset) * 0.75) var(--inset); }
 .post-single .post-header { margin-top: 0; }
 .post-entry { padding: 0; }
 .post-entry:hover, .post-entry:focus-within { border-color: black; }
