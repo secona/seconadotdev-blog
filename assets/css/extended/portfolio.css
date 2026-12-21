@@ -39,16 +39,19 @@ body, body.list, [data-theme=dark] body.list {
   max-width: none;
   margin: 0;
   padding: .5rem var(--inset);
-  line-height: 2rem;
+  font-size: 1rem;
+  line-height: 1.6;
   align-items: center;
   gap: .25rem 1rem;
   flex-wrap: wrap;
 }
 
 .header-nav .logo, .header-nav .menu { margin: 0; }
-.logo a { font-size: 1.25rem; }
-.menu { font-weight: 500; }
-.menu a:hover, .breadcrumbs a:hover, .post-content a { color: var(--link); }
+.logo a, .menu a { font-size: inherit; }
+.menu { font-weight: 400; }
+.header-nav a { text-decoration: underline; }
+.menu .active { text-decoration: none; }
+.breadcrumbs a:hover, .post-content a { color: var(--link); }
 
 .main { min-height: calc(100svh - 6rem - var(--footer-height)); }
 .main:has(> .post-single) { --main-width: 800px; }
@@ -104,7 +107,6 @@ body, body.list, [data-theme=dark] body.list {
 @media (max-width: 540px) {
   .header-nav { justify-content: center; }
   .header-nav .logo { width: 100%; justify-content: center; }
-  .menu { font-size: 1rem; }
   .main { min-height: calc(100svh - 8rem - var(--footer-height)); }
 }
 

@@ -13,7 +13,7 @@
   {{- end -}}
 {{- end -}}
 {{- if not $images -}}
-  {{- $title := site.Title -}}
+  {{- $title := "Vito Secona" -}}
   {{- $subtitle := "Rust, compilers, and systems programming" -}}
   {{- if and .IsPage (eq .Section "posts") -}}
     {{- $title = .Title | plainify | htmlUnescape -}}
@@ -25,7 +25,7 @@
   {{- $base := resources.Get "images/preview.png" -}}
   {{- $bold := resources.Get "fonts/DMSans-Bold.ttf" -}}
   {{- $mono := resources.Get "fonts/DMMono-Regular.ttf" -}}
-  {{- $label := images.Text "blog.secona.dev" (dict "font" $bold "color" "#101828" "size" 34 "x" 120 "y" 84) -}}
+  {{- $label := images.Text site.Title (dict "font" $bold "color" "#101828" "size" 34 "x" 120 "y" 84) -}}
   {{- $heading := images.Text ($title | truncate 90) (dict "font" $bold "color" "#101828" "size" $size "x" 120 "y" 290 "aligny" "center") -}}
   {{- $footer := images.Text $subtitle (dict "font" $mono "color" "#475569" "size" 30 "x" 120 "y" 475) -}}
   {{- $images = slice ($base | images.Filter $label $heading $footer) -}}
